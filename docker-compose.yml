@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5254:80"
+      - "7186:443"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80;https://+:443
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=YourSecurePassword123!
+      - ConnectionStrings__DefaultConnection=Host=postgres-sandbox-api.cly4oquyimkk.us-east-1.rds.amazonaws.com;Database=INITIAL_DB_NAME;Username=MASTER_DB_USERNAME;Password=MASTER_DB_PASSWORD
+      - Redis__ConnectionString=master.redis-sandbox.zfutdi.use1.cache.amazonaws.com:6379
+    volumes:
+      - ./certificates:/https:ro

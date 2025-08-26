@@ -1,0 +1,694 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Application</name>
+    </assembly>
+    <members>
+        <member name="T:Application.Interfaces.ICacheService">
+            <summary>
+            Interface for cache service operations
+            </summary>
+        </member>
+        <member name="M:Application.Interfaces.ICacheService.GetAsync``1(System.String)">
+            <summary>
+            Gets a value from cache by key
+            </summary>
+            <typeparam name="T">The type of the cached value</typeparam>
+            <param name="key">The cache key</param>
+            <returns>The cached value if found, default(T) otherwise</returns>
+        </member>
+        <member name="M:Application.Interfaces.ICacheService.SetAsync``1(System.String,``0,System.Nullable{System.TimeSpan})">
+            <summary>
+            Sets a value in cache with optional expiration
+            </summary>
+            <typeparam name="T">The type of the value to cache</typeparam>
+            <param name="key">The cache key</param>
+            <param name="value">The value to cache</param>
+            <param name="expiry">Optional expiration time</param>
+        </member>
+        <member name="M:Application.Interfaces.ICacheService.RemoveAsync(System.String)">
+            <summary>
+            Removes a value from cache by key
+            </summary>
+            <param name="key">The cache key to remove</param>
+        </member>
+        <member name="M:Application.Interfaces.ICacheService.ExistsAsync(System.String)">
+            <summary>
+            Checks if a key exists in cache
+            </summary>
+            <param name="key">The cache key to check</param>
+            <returns>True if the key exists, false otherwise</returns>
+        </member>
+        <member name="T:Application.Interfaces.IInferenceService">
+            <summary>
+            Interface for inference service operations
+            </summary>
+        </member>
+        <member name="M:Application.Interfaces.IInferenceService.GetByIdAsync(System.Guid,System.Guid)">
+            <summary>
+            Retrieves a inference by its unique identifier for a specific user
+            </summary>
+            <param name="id">The unique identifier of the inference</param>
+            <param name="userId">The user ID who owns the inference</param>
+            <returns>The inference DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Interfaces.IInferenceService.GetAllByUserIdAsync(System.Guid)">
+            <summary>
+            Retrieves all inferences for a specific user
+            </summary>
+            <param name="userId">The user ID</param>
+            <returns>A collection of inference DTOs</returns>
+        </member>
+        <member name="M:Application.Interfaces.IInferenceService.CreateAsync(System.String,System.String,System.Guid)">
+            <summary>
+            Creates a new inference in the system for a specific user
+            </summary>
+            <param name="field">The field of the inference</param>
+            <param name="value">The value of the inference</param>
+            <param name="userId">The user ID who owns the inference</param>
+            <returns>The created inference DTO</returns>
+        </member>
+        <member name="M:Application.Interfaces.IInferenceService.UpdateAsync(System.Guid,System.String,System.String,System.Guid)">
+            <summary>
+            Updates an existing inference's details for a specific user
+            </summary>
+            <param name="id">The unique identifier of the inference to update</param>
+            <param name="field">The new field of the inference</param>
+            <param name="value">The new value of the inference</param>
+            <param name="userId">The user ID who owns the inference</param>
+            <returns>The updated inference DTO</returns>
+        </member>
+        <member name="M:Application.Interfaces.IInferenceService.DeleteAsync(System.Guid,System.Guid)">
+            <summary>
+            Deletes a inference from the system for a specific user
+            </summary>
+            <param name="id">The unique identifier of the inference to delete</param>
+            <param name="userId">The user ID who owns the inference</param>
+        </member>
+        <member name="M:Application.Interfaces.IInferenceService.GetByIdAsync(System.Guid)">
+            <summary>
+            Retrieves a inference by its unique identifier (deprecated - use GetByIdAsync(id, userId))
+            </summary>
+            <param name="id">The unique identifier of the inference</param>
+            <returns>The inference DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Interfaces.IInferenceService.GetAllAsync">
+            <summary>
+            Retrieves all inferences from the system (deprecated - use GetAllByUserIdAsync(userId))
+            </summary>
+            <returns>A collection of inference DTOs</returns>
+        </member>
+        <member name="M:Application.Interfaces.IInferenceService.CreateAsync(System.String,System.String)">
+            <summary>
+            Creates a new inference in the system (deprecated - use CreateAsync with userId)
+            </summary>
+            <param name="field">The field of the inference</param>
+            <param name="value">The value of the inference</param>
+            <returns>The created inference DTO</returns>
+        </member>
+        <member name="M:Application.Interfaces.IInferenceService.UpdateAsync(System.Guid,System.String,System.String)">
+            <summary>
+            Updates an existing inference's details (deprecated - use UpdateAsync with userId)
+            </summary>
+            <param name="id">The unique identifier of the inference to update</param>
+            <param name="field">The new field of the inference</param>
+            <param name="value">The new value of the inference</param>
+            <returns>The updated inference DTO</returns>
+        </member>
+        <member name="M:Application.Interfaces.IInferenceService.DeleteAsync(System.Guid)">
+            <summary>
+            Deletes a inference from the system (deprecated - use DeleteAsync with userId)
+            </summary>
+            <param name="id">The unique identifier of the inference to delete</param>
+        </member>
+        <member name="T:Application.Interfaces.IJwtService">
+            <summary>
+            Interface for JWT token operations
+            </summary>
+        </member>
+        <member name="M:Application.Interfaces.IJwtService.GetUserId(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+            Extracts the user ID from the JWT token claims
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <returns>The user ID (sub claim)</returns>
+        </member>
+        <member name="M:Application.Interfaces.IJwtService.GetUserEmail(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+            Extracts the user email from the JWT token claims
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <returns>The user email</returns>
+        </member>
+        <member name="M:Application.Interfaces.IJwtService.GetUserName(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+            Extracts the user name from the JWT token claims
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <returns>The user name</returns>
+        </member>
+        <member name="M:Application.Interfaces.IJwtService.GetUserInfo(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+            Extracts all user information from the JWT token claims
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <returns>A tuple containing user ID, email, and name</returns>
+        </member>
+        <member name="M:Application.Interfaces.IJwtService.HasRole(System.Security.Claims.ClaimsPrincipal,System.String)">
+            <summary>
+            Checks if the user has a specific role
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <param name="role">The role to check</param>
+            <returns>True if the user has the role, false otherwise</returns>
+        </member>
+        <member name="M:Application.Interfaces.IJwtService.GetRoles(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+            Gets all roles from the JWT token claims
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <returns>An array of role names</returns>
+        </member>
+        <member name="T:Application.Interfaces.IKeycloakService">
+            <summary>
+            Interface for Keycloak API communication
+            </summary>
+        </member>
+        <member name="M:Application.Interfaces.IKeycloakService.LoginAsync(System.String,System.String)">
+            <summary>
+            Authenticates a user with username and password
+            </summary>
+            <param name="username">The username</param>
+            <param name="password">The password</param>
+            <returns>Token response from Keycloak</returns>
+        </member>
+        <member name="M:Application.Interfaces.IKeycloakService.GetUserInfoAsync(System.String)">
+            <summary>
+            Gets user information from Keycloak by user ID
+            Note: This requires admin access or the user's own token
+            </summary>
+            <param name="userId">The Keycloak user ID</param>
+            <returns>User information from Keycloak</returns>
+        </member>
+        <member name="M:Application.Interfaces.IKeycloakService.GetUserRolesAsync(System.String)">
+            <summary>
+            Gets user roles from JWT token claims
+            For public clients, roles are typically included in the JWT token
+            </summary>
+            <param name="userId">The Keycloak user ID</param>
+            <returns>Array of role names</returns>
+        </member>
+        <member name="M:Application.Interfaces.IKeycloakService.GetUserInfoFromTokenAsync(System.String)">
+            <summary>
+            Gets user information from JWT token (alternative method for public clients)
+            </summary>
+            <param name="token">The JWT token</param>
+            <returns>User information from token</returns>
+        </member>
+        <member name="T:Application.Interfaces.KeycloakUserInfo">
+            <summary>
+            User information from Keycloak
+            </summary>
+        </member>
+        <member name="T:Application.Interfaces.KeycloakTokenResponse">
+            <summary>
+            Token response from Keycloak
+            </summary>
+        </member>
+        <member name="T:Application.Interfaces.IProductService">
+            <summary>
+            Interface for product service operations
+            </summary>
+        </member>
+        <member name="M:Application.Interfaces.IProductService.GetByIdAsync(System.Guid,System.Guid)">
+            <summary>
+            Retrieves a product by its unique identifier for a specific user
+            </summary>
+            <param name="id">The unique identifier of the product</param>
+            <param name="userId">The user ID who owns the product</param>
+            <returns>The product DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Interfaces.IProductService.GetAllByUserIdAsync(System.Guid)">
+            <summary>
+            Retrieves all products for a specific user
+            </summary>
+            <param name="userId">The user ID</param>
+            <returns>A collection of product DTOs</returns>
+        </member>
+        <member name="M:Application.Interfaces.IProductService.CreateAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.Guid)">
+            <summary>
+            Creates a new product in the system for a specific user
+            </summary>
+            <param name="name">The name of the product</param>
+            <param name="description">The description of the product</param>
+            <param name="urlLogo">The URL of the product logo</param>
+            <param name="apiKey">The API key for the product</param>
+            <param name="assistantId">The assistant ID for the product</param>
+            <param name="realmId">The realm ID for the product</param>
+            <param name="userId">The user ID who owns the product</param>
+            <returns>The created product DTO</returns>
+        </member>
+        <member name="M:Application.Interfaces.IProductService.UpdateAsync(System.Guid,System.String,System.String,System.String,System.String,System.String,System.String,System.Guid)">
+            <summary>
+            Updates an existing product's details for a specific user
+            </summary>
+            <param name="id">The unique identifier of the product to update</param>
+            <param name="name">The new name of the product</param>
+            <param name="description">The new description of the product</param>
+            <param name="urlLogo">The new URL of the product logo</param>
+            <param name="apiKey">The new API key for the product</param>
+            <param name="assistantId">The new assistant ID for the product</param>
+            <param name="realmId">The new realm ID for the product</param>
+            <param name="userId">The user ID who owns the product</param>
+        </member>
+        <member name="M:Application.Interfaces.IProductService.DeleteAsync(System.Guid,System.Guid)">
+            <summary>
+            Deletes a product from the system for a specific user
+            </summary>
+            <param name="id">The unique identifier of the product to delete</param>
+            <param name="userId">The user ID who owns the product</param>
+        </member>
+        <member name="M:Application.Interfaces.IProductService.GetByIdAsync(System.Guid)">
+            <summary>
+            Retrieves a product by its unique identifier (deprecated - use GetByIdAsync(id, userId))
+            </summary>
+            <param name="id">The unique identifier of the product</param>
+            <returns>The product DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Interfaces.IProductService.GetAllAsync">
+            <summary>
+            Retrieves all products from the system (deprecated - use GetAllByUserIdAsync(userId))
+            </summary>
+            <returns>A collection of product DTOs</returns>
+        </member>
+        <member name="M:Application.Interfaces.IProductService.CreateAsync(System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Creates a new product in the system (deprecated - use CreateAsync with userId)
+            </summary>
+            <param name="name">The name of the product</param>
+            <param name="description">The description of the product</param>
+            <param name="urlLogo">The URL of the product logo</param>
+            <param name="apiKey">The API key for the product</param>
+            <param name="assistantId">The assistant ID for the product</param>
+            <param name="realmId">The realm ID for the product</param>
+            <returns>The created product DTO</returns>
+        </member>
+        <member name="M:Application.Interfaces.IProductService.UpdateAsync(System.Guid,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Updates an existing product's details (deprecated - use UpdateAsync with userId)
+            </summary>
+            <param name="id">The unique identifier of the product to update</param>
+            <param name="name">The new name of the product</param>
+            <param name="description">The new description of the product</param>
+            <param name="urlLogo">The new URL of the product logo</param>
+            <param name="apiKey">The new API key for the product</param>
+            <param name="assistantId">The new assistant ID for the product</param>
+            <param name="realmId">The new realm ID for the product</param>
+        </member>
+        <member name="M:Application.Interfaces.IProductService.DeleteAsync(System.Guid)">
+            <summary>
+            Deletes a product from the system (deprecated - use DeleteAsync with userId)
+            </summary>
+            <param name="id">The unique identifier of the product to delete</param>
+        </member>
+        <member name="T:Application.Interfaces.IUserService">
+            <summary>
+            Interface for user service operations
+            </summary>
+        </member>
+        <member name="M:Application.Interfaces.IUserService.GetByIdAsync(System.Guid)">
+            <summary>
+            Retrieves a user by its unique identifier
+            </summary>
+            <param name="id">The unique identifier of the user</param>
+            <returns>The user DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Interfaces.IUserService.GetByKeycloakIdAsync(System.String)">
+            <summary>
+            Retrieves a user by its Keycloak ID
+            </summary>
+            <param name="keycloakId">The Keycloak ID of the user</param>
+            <returns>The user DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Interfaces.IUserService.CreateAsync(System.String,System.String,System.String)">
+            <summary>
+            Creates a new user in the system
+            </summary>
+            <param name="keycloakId">The Keycloak ID of the user</param>
+            <param name="email">The email of the user</param>
+            <param name="name">The name of the user</param>
+            <returns>The created user DTO</returns>
+        </member>
+        <member name="M:Application.Interfaces.IUserService.UpdateAsync(System.Guid,System.String,System.String)">
+            <summary>
+            Updates an existing user's details
+            </summary>
+            <param name="id">The unique identifier of the user to update</param>
+            <param name="email">The new email of the user</param>
+            <param name="name">The new name of the user</param>
+        </member>
+        <member name="M:Application.Interfaces.IUserService.GetOrCreateAsync(System.String,System.String,System.String)">
+            <summary>
+            Gets or creates a user based on Keycloak information
+            </summary>
+            <param name="keycloakId">The Keycloak ID of the user</param>
+            <param name="email">The email of the user</param>
+            <param name="name">The name of the user</param>
+            <returns>The user DTO</returns>
+        </member>
+        <member name="M:Application.Interfaces.IUserService.GetOrCreateFromKeycloakAsync(System.String,System.String,System.String)">
+            <summary>
+            Gets or creates a user based on Keycloak ID only (uses JWT token info)
+            </summary>
+            <param name="keycloakId">The Keycloak ID of the user</param>
+            <param name="email">The email from JWT token</param>
+            <param name="name">The name from JWT token</param>
+            <returns>The user DTO</returns>
+        </member>
+        <member name="M:Application.Interfaces.IUserService.SyncFromKeycloakAsync(System.String,System.String,System.String)">
+            <summary>
+            Syncs user information from JWT token
+            </summary>
+            <param name="keycloakId">The Keycloak ID of the user</param>
+            <param name="email">The email from JWT token</param>
+            <param name="name">The name from JWT token</param>
+            <returns>The updated user DTO</returns>
+        </member>
+        <member name="T:Application.Services.InferencesService">
+            <summary>
+            Service responsible for handling inference-related operations
+            </summary>
+        </member>
+        <member name="M:Application.Services.InferencesService.#ctor(Domain.Interfaces.IInferenceRepository)">
+            <summary>
+            Initializes a new instance of the InferencesService
+            </summary>
+            <param name="inferenceRepository">The inference repository dependency</param>
+        </member>
+        <member name="M:Application.Services.InferencesService.GetByIdAsync(System.Guid,System.Guid)">
+            <summary>
+            Retrieves a inference by its unique identifier for a specific user
+            </summary>
+            <param name="id">The unique identifier of the inference</param>
+            <param name="userId">The user ID who owns the inference</param>
+            <returns>The inference DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Services.InferencesService.GetAllByUserIdAsync(System.Guid)">
+            <summary>
+            Retrieves all inferences for a specific user
+            </summary>
+            <param name="userId">The user ID</param>
+            <returns>A collection of inference DTOs</returns>
+        </member>
+        <member name="M:Application.Services.InferencesService.CreateAsync(System.String,System.String,System.Guid)">
+            <summary>
+            Creates a new inference in the system for a specific user
+            </summary>
+            <param name="field">The field of the inference</param>
+            <param name="value">The value of the inference</param>
+            <param name="userId">The user ID who owns the inference</param>
+            <returns>The created inference DTO</returns>
+            <exception cref="!:DomainException">Thrown when the inference data is invalid</exception>
+        </member>
+        <member name="M:Application.Services.InferencesService.UpdateAsync(System.Guid,System.String,System.String,System.Guid)">
+            <summary>
+            Updates an existing inference's details for a specific user
+            </summary>
+            <param name="id">The unique identifier of the inference to update</param>
+            <param name="field">The new field of the inference</param>
+            <param name="value">The new value of the inference</param>
+            <param name="userId">The user ID who owns the inference</param>
+            <returns>The updated inference DTO</returns>
+        </member>
+        <member name="M:Application.Services.InferencesService.DeleteAsync(System.Guid,System.Guid)">
+            <summary>
+            Deletes a inference from the system for a specific user
+            </summary>
+            <param name="id">The unique identifier of the inference to delete</param>
+            <param name="userId">The user ID who owns the inference</param>
+        </member>
+        <member name="M:Application.Services.InferencesService.GetByIdAsync(System.Guid)">
+            <summary>
+            Retrieves a inference by its unique identifier (deprecated - use GetByIdAsync(id, userId))
+            </summary>
+            <param name="id">The unique identifier of the inference</param>
+            <returns>The inference DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Services.InferencesService.GetAllAsync">
+            <summary>
+            Retrieves all inferences from the system (deprecated - use GetAllByUserIdAsync(userId))
+            </summary>
+            <returns>A collection of inference DTOs</returns>
+        </member>
+        <member name="M:Application.Services.InferencesService.CreateAsync(System.String,System.String)">
+            <summary>
+            Creates a new inference in the system (deprecated - use CreateAsync with userId)
+            </summary>
+            <param name="field">The field of the inference</param>
+            <param name="value">The value of the inference</param>
+            <returns>The created inference DTO</returns>
+            <exception cref="!:DomainException">Thrown when the inference data is invalid</exception>
+        </member>
+        <member name="M:Application.Services.InferencesService.UpdateAsync(System.Guid,System.String,System.String)">
+            <summary>
+            Updates an existing inference's details (deprecated - use UpdateAsync with userId)
+            </summary>
+            <param name="id">The unique identifier of the inference to update</param>
+            <param name="field">The new field of the inference</param>
+            <param name="value">The new value of the inference</param>
+            <returns>The updated inference DTO</returns>
+        </member>
+        <member name="M:Application.Services.InferencesService.DeleteAsync(System.Guid)">
+            <summary>
+            Deletes a inference from the system (deprecated - use DeleteAsync with userId)
+            </summary>
+            <param name="id">The unique identifier of the inference to delete</param>
+        </member>
+        <member name="T:Application.Services.JwtService">
+            <summary>
+            Service for handling JWT token operations
+            </summary>
+        </member>
+        <member name="M:Application.Services.JwtService.GetUserId(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+            Extracts the user ID from the JWT token claims
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <returns>The user ID (sub claim)</returns>
+        </member>
+        <member name="M:Application.Services.JwtService.GetUserEmail(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+            Extracts the user email from the JWT token claims
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <returns>The user email</returns>
+        </member>
+        <member name="M:Application.Services.JwtService.GetUserName(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+            Extracts the user name from the JWT token claims
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <returns>The user name</returns>
+        </member>
+        <member name="M:Application.Services.JwtService.GetUserInfo(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+            Extracts all user information from the JWT token claims
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <returns>A tuple containing user ID, email, and name</returns>
+        </member>
+        <member name="M:Application.Services.JwtService.HasRole(System.Security.Claims.ClaimsPrincipal,System.String)">
+            <summary>
+            Checks if the user has a specific role
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <param name="role">The role to check</param>
+            <returns>True if the user has the role, false otherwise</returns>
+        </member>
+        <member name="M:Application.Services.JwtService.GetRoles(System.Security.Claims.ClaimsPrincipal)">
+            <summary>
+            Gets all roles from the JWT token claims
+            </summary>
+            <param name="claims">The claims from the JWT token</param>
+            <returns>An array of role names</returns>
+        </member>
+        <member name="T:Application.Services.ProductService">
+            <summary>
+            Service responsible for handling product-related operations
+            </summary>
+        </member>
+        <member name="M:Application.Services.ProductService.#ctor(Domain.Interfaces.IProductRepository)">
+            <summary>
+            Initializes a new instance of the ProductService
+            </summary>
+            <param name="productRepository">The product repository dependency</param>
+        </member>
+        <member name="M:Application.Services.ProductService.GetByIdAsync(System.Guid,System.Guid)">
+            <summary>
+            Retrieves a product by its unique identifier for a specific user
+            </summary>
+            <param name="id">The unique identifier of the product</param>
+            <param name="userId">The user ID who owns the product</param>
+            <returns>The product DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Services.ProductService.GetAllByUserIdAsync(System.Guid)">
+            <summary>
+            Retrieves all products for a specific user
+            </summary>
+            <param name="userId">The user ID</param>
+            <returns>A collection of product DTOs</returns>
+        </member>
+        <member name="M:Application.Services.ProductService.CreateAsync(System.String,System.String,System.String,System.String,System.String,System.String,System.Guid)">
+            <summary>
+            Creates a new product in the system for a specific user
+            </summary>
+            <param name="name">The name of the product</param>
+            <param name="description">The description of the product</param>
+            <param name="urlLogo">The URL of the product logo</param>
+            <param name="apiKey">The API key for the product</param>
+            <param name="assistantId">The assistant ID for the product</param>
+            <param name="realmId">The realm ID for the product</param>
+            <param name="userId">The user ID who owns the product</param>
+            <returns>The created product DTO</returns>
+            <exception cref="!:DomainException">Thrown when the product data is invalid</exception>
+        </member>
+        <member name="M:Application.Services.ProductService.UpdateAsync(System.Guid,System.String,System.String,System.String,System.String,System.String,System.String,System.Guid)">
+            <summary>
+            Updates an existing product's details for a specific user
+            </summary>
+            <param name="id">The unique identifier of the product to update</param>
+            <param name="name">The new name of the product</param>
+            <param name="description">The new description of the product</param>
+            <param name="urlLogo">The new URL of the product logo</param>
+            <param name="apiKey">The new API key for the product</param>
+            <param name="assistantId">The new assistant ID for the product</param>
+            <param name="realmId">The new realm ID for the product</param>
+            <param name="userId">The user ID who owns the product</param>
+            <exception cref="T:System.Exception">Thrown when the product is not found</exception>
+            <exception cref="!:DomainException">Thrown when the update data is invalid</exception>
+        </member>
+        <member name="M:Application.Services.ProductService.DeleteAsync(System.Guid,System.Guid)">
+            <summary>
+            Deletes a product from the system for a specific user
+            </summary>
+            <param name="id">The unique identifier of the product to delete</param>
+            <param name="userId">The user ID who owns the product</param>
+        </member>
+        <member name="M:Application.Services.ProductService.GetByIdAsync(System.Guid)">
+            <summary>
+            Retrieves a product by its unique identifier (deprecated - use GetByIdAsync(id, userId))
+            </summary>
+            <param name="id">The unique identifier of the product</param>
+            <returns>The product DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Services.ProductService.GetAllAsync">
+            <summary>
+            Retrieves all products from the system (deprecated - use GetAllByUserIdAsync(userId))
+            </summary>
+            <returns>A collection of product DTOs</returns>
+        </member>
+        <member name="M:Application.Services.ProductService.CreateAsync(System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Creates a new product in the system (deprecated - use CreateAsync with userId)
+            </summary>
+            <param name="name">The name of the product</param>
+            <param name="description">The description of the product</param>
+            <param name="urlLogo">The URL of the product logo</param>
+            <param name="apiKey">The API key for the product</param>
+            <param name="assistantId">The assistant ID for the product</param>
+            <param name="realmId">The realm ID for the product</param>
+            <returns>The created product DTO</returns>
+            <exception cref="!:DomainException">Thrown when the product data is invalid</exception>
+        </member>
+        <member name="M:Application.Services.ProductService.UpdateAsync(System.Guid,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            Updates an existing product's details (deprecated - use UpdateAsync with userId)
+            </summary>
+            <param name="id">The unique identifier of the product to update</param>
+            <param name="name">The new name of the product</param>
+            <param name="description">The new description of the product</param>
+            <param name="urlLogo">The new URL of the product logo</param>
+            <param name="apiKey">The new API key for the product</param>
+            <param name="assistantId">The new assistant ID for the product</param>
+            <param name="realmId">The new realm ID for the product</param>
+            <exception cref="T:System.Exception">Thrown when the product is not found</exception>
+            <exception cref="!:DomainException">Thrown when the update data is invalid</exception>
+        </member>
+        <member name="M:Application.Services.ProductService.DeleteAsync(System.Guid)">
+            <summary>
+            Deletes a product from the system (deprecated - use DeleteAsync with userId)
+            </summary>
+            <param name="id">The unique identifier of the product to delete</param>
+        </member>
+        <member name="T:Application.Services.UserService">
+            <summary>
+            Service responsible for handling user-related operations
+            </summary>
+        </member>
+        <member name="M:Application.Services.UserService.#ctor(Domain.Interfaces.IUserRepository,Application.Interfaces.IKeycloakService)">
+            <summary>
+            Initializes a new instance of the UserService
+            </summary>
+            <param name="userRepository">The user repository dependency</param>
+            <param name="keycloakService">The Keycloak service dependency</param>
+        </member>
+        <member name="M:Application.Services.UserService.GetByIdAsync(System.Guid)">
+            <summary>
+            Retrieves a user by its unique identifier
+            </summary>
+            <param name="id">The unique identifier of the user</param>
+            <returns>The user DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Services.UserService.GetByKeycloakIdAsync(System.String)">
+            <summary>
+            Retrieves a user by its Keycloak ID
+            </summary>
+            <param name="keycloakId">The Keycloak ID of the user</param>
+            <returns>The user DTO if found, null otherwise</returns>
+        </member>
+        <member name="M:Application.Services.UserService.CreateAsync(System.String,System.String,System.String)">
+            <summary>
+            Creates a new user in the system
+            </summary>
+            <param name="keycloakId">The Keycloak ID of the user</param>
+            <param name="email">The email of the user</param>
+            <param name="name">The name of the user</param>
+            <returns>The created user DTO</returns>
+        </member>
+        <member name="M:Application.Services.UserService.UpdateAsync(System.Guid,System.String,System.String)">
+            <summary>
+            Updates an existing user's details
+            </summary>
+            <param name="id">The unique identifier of the user to update</param>
+            <param name="email">The new email of the user</param>
+            <param name="name">The new name of the user</param>
+        </member>
+        <member name="M:Application.Services.UserService.GetOrCreateAsync(System.String,System.String,System.String)">
+            <summary>
+            Gets or creates a user based on Keycloak information
+            </summary>
+            <param name="keycloakId">The Keycloak ID of the user</param>
+            <param name="email">The email of the user</param>
+            <param name="name">The name of the user</param>
+            <returns>The user DTO</returns>
+        </member>
+        <member name="M:Application.Services.UserService.GetOrCreateFromKeycloakAsync(System.String,System.String,System.String)">
+            <summary>
+            Gets or creates a user based on Keycloak ID only (uses JWT token info)
+            </summary>
+            <param name="keycloakId">The Keycloak ID of the user</param>
+            <param name="email">The email from JWT token</param>
+            <param name="name">The name from JWT token</param>
+            <returns>The user DTO</returns>
+        </member>
+        <member name="M:Application.Services.UserService.SyncFromKeycloakAsync(System.String,System.String,System.String)">
+            <summary>
+            Syncs user information from JWT token
+            </summary>
+            <param name="keycloakId">The Keycloak ID of the user</param>
+            <param name="email">The email from JWT token</param>
+            <param name="name">The name from JWT token</param>
+            <returns>The updated user DTO</returns>
+        </member>
+    </members>
+</doc>

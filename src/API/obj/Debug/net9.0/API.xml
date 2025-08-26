@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>API</name>
+    </assembly>
+    <members>
+        <member name="M:API.Controllers.AuthController.Login(API.Requests.Auth.LoginRequest)">
+            <summary>
+            Login with username and password
+            </summary>
+        </member>
+        <member name="M:API.Controllers.AuthController.DecodeToken(API.Controllers.ValidateTokenRequest)">
+            <summary>
+            Decode JWT token to see claims
+            </summary>
+        </member>
+        <member name="M:API.Controllers.AuthController.TestProtected">
+            <summary>
+            Test endpoint to check if token works with protected endpoint
+            </summary>
+        </member>
+        <member name="M:API.Controllers.AuthController.GetCurrentUser">
+            <summary>
+            Get current user information
+            </summary>
+        </member>
+        <member name="M:API.Controllers.AuthController.SyncUser">
+            <summary>
+            Sync current user information from JWT token
+            </summary>
+        </member>
+        <member name="M:API.Controllers.AuthController.GetRoles">
+            <summary>
+            Get user roles from JWT token
+            </summary>
+        </member>
+        <member name="M:API.Controllers.AuthController.HasRole(System.String)">
+            <summary>
+            Check if user has specific role
+            </summary>
+        </member>
+        <member name="M:API.Controllers.AuthController.Health">
+            <summary>
+            Health check endpoint (no authentication required)
+            </summary>
+        </member>
+        <member name="M:API.Controllers.InferencesController.GetAll">
+            <summary>
+            Get all inferences for the authenticated user
+            </summary>
+        </member>
+        <member name="M:API.Controllers.InferencesController.GetById(System.Guid)">
+            <summary>
+            Get a inference by id for the authenticated user
+            </summary>
+        </member>
+        <member name="M:API.Controllers.InferencesController.Create(API.Requests.Inferences.CreateInferenceRequest)">
+            <summary>
+            Create a new inference for the authenticated user
+            </summary>
+        </member>
+        <member name="M:API.Controllers.InferencesController.Update(System.Guid,API.Requests.Inferences.UpdateInferenceRequest)">
+            <summary>
+            Update a inference for the authenticated user
+            </summary>
+        </member>
+        <member name="M:API.Controllers.InferencesController.Delete(System.Guid)">
+            <summary>
+            Delete a inference for the authenticated user
+            </summary>
+        </member>
+        <member name="M:API.Controllers.InferencesController.GetCurrentUserAsync">
+            <summary>
+            Get current user information from JWT token
+            </summary>
+        </member>
+        <member name="M:API.Controllers.ProductsController.GetAll">
+            <summary>
+            Get all products for the authenticated user
+            </summary>
+        </member>
+        <member name="M:API.Controllers.ProductsController.GetById(System.Guid)">
+            <summary>
+            Get a product by id for the authenticated user
+            </summary>
+        </member>
+        <member name="M:API.Controllers.ProductsController.Create(API.Requests.Products.CreateProductRequest)">
+            <summary>
+            Create a new product for the authenticated user
+            </summary>
+        </member>
+        <member name="M:API.Controllers.ProductsController.Update(System.Guid,API.Requests.Products.UpdateProductRequest)">
+            <summary>
+            Update a product for the authenticated user
+            </summary>
+        </member>
+        <member name="M:API.Controllers.ProductsController.Delete(System.Guid)">
+            <summary>
+            Delete a product for the authenticated user
+            </summary>
+        </member>
+        <member name="M:API.Controllers.ProductsController.GetCurrentUserAsync">
+            <summary>
+            Get current user information from JWT token
+            </summary>
+        </member>
+    </members>
+</doc>
